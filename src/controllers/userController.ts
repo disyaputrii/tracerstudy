@@ -13,7 +13,7 @@ export const getUsers = async (req: Request, res: Response) => {
         username,
         password,
         'admin' AS role
-       FROM Admin`
+       FROM admin`
     );
 
     const [alumni] = await db.query<RowDataPacket[]>(
@@ -23,7 +23,7 @@ export const getUsers = async (req: Request, res: Response) => {
         username,
         password,
         'alumni' AS role
-       FROM Alumni`
+       FROM alumni`
     );
 
     res.json([...admins, ...alumni]);
@@ -51,7 +51,7 @@ export const createUser = async (req: Request, res: Response) => {
         [actorId]
       )
       : await db.query<RowDataPacket[]>(
-        'SELECT nama FROM Admin WHERE id_admin = ? LIMIT 1',
+        'SELECT nama FROM admin WHERE id_admin = ? LIMIT 1',
         [actorId]
       );
 
@@ -64,7 +64,7 @@ export const createUser = async (req: Request, res: Response) => {
     // ================= ADMIN =================
     if (role === "admin") {
       const [rows]: any = await db.query(
-        "SELECT id_admin FROM Admin ORDER BY LENGTH(id_admin) DESC, id_admin DESC LIMIT 1"
+        "SELECT id_admin FROM admin ORDER BY LENGTH(id_admin) DESC, id_admin DESC LIMIT 1"
       );
 
       let newId = "ADM01";
@@ -75,7 +75,7 @@ export const createUser = async (req: Request, res: Response) => {
       }
 
       await db.query(
-        "INSERT INTO Admin (id_admin, nama, username, password) VALUES (?, ?, ?, ?)",
+        "INSERT INTO admin (id_admin, nama, username, password) VALUES (?, ?, ?, ?)",
         [newId, nama, username, password]
       );
 
@@ -87,7 +87,7 @@ export const createUser = async (req: Request, res: Response) => {
     // ================= ALUMNI =================
     if (role === "alumni") {
       const [rows]: any = await db.query(
-        "SELECT id_alumni FROM Alumni ORDER BY LENGTH(id_alumni) DESC, id_alumni DESC LIMIT 1"
+        "SELECT id_alumni FROM alumni ORDER BY LENGTH(id_alumni) DESC, id_alumni DESC LIMIT 1"
       );
 
       let newId = "ALU00000001";
@@ -98,7 +98,7 @@ export const createUser = async (req: Request, res: Response) => {
       }
 
       await db.query(
-        "INSERT INTO Alumni (id_alumni, nama, username, password) VALUES (?, ?, ?, ?)",
+        "INSERT INTO alumni (id_alumni, nama, username, password) VALUES (?, ?, ?, ?)",
         [newId, nama, username, password]
       );
 
@@ -134,7 +134,7 @@ export const deleteUser = async (req: Request, res: Response) => {
         [actorId]
       )
       : await db.query<RowDataPacket[]>(
-        'SELECT nama FROM Admin WHERE id_admin = ? LIMIT 1',
+        'SELECT nama FROM admin WHERE id_admin = ? LIMIT 1',
         [actorId]
       );
 
@@ -145,10 +145,10 @@ export const deleteUser = async (req: Request, res: Response) => {
     }
 
     if (role === "admin") {
-      await db.query("DELETE FROM Admin WHERE id_admin = ?", [id]);
+      await db.query("DELETE FROM admin WHERE id_admin = ?", [id]);
       await createLog(actorId, actorName, actorRole, 'Menghapus user admin', 'hapus');
     } else if (role === "alumni") {
-      await db.query("DELETE FROM Alumni WHERE id_alumni = ?", [id]);
+      await db.query("DELETE FROM alumni WHERE id_alumni = ?", [id]);
       await createLog(actorId, actorName, actorRole, 'Menghapus user alumni', 'hapus');
     } else {
       return res.status(400).json({ message: "Role tidak valid" });
@@ -181,7 +181,7 @@ export const updateUser = async (req: Request, res: Response) => {
         [actorId]
       )
       : await db.query<RowDataPacket[]>(
-        'SELECT nama FROM Admin WHERE id_admin = ? LIMIT 1',
+        'SELECT nama FROM admin WHERE id_admin = ? LIMIT 1',
         [actorId]
       );
 
@@ -193,13 +193,13 @@ export const updateUser = async (req: Request, res: Response) => {
 
     if (role === "admin") {
       await db.query(
-        "UPDATE Admin SET nama = ?, username = ?, password = ? WHERE id_admin = ?",
+        "UPDATE admin SET nama = ?, username = ?, password = ? WHERE id_admin = ?",
         [nama, username, password, id]
       );
       await createLog(actorId, actorName, actorRole, 'Mengubah user admin', 'ubah');
     } else if (role === "alumni") {
       await db.query(
-        "UPDATE Alumni SET nama = ?, username = ?, password = ? WHERE id_alumni = ?",
+        "UPDATE alumni SET nama = ?, username = ?, password = ? WHERE id_alumni = ?",
         [nama, username, password, id]
       );
       await createLog(actorId, actorName, actorRole, 'Mengubah user alumni', 'ubah');
@@ -221,13 +221,13 @@ export const getUserById = async (req: Request, res: Response) => {
 
     if (role === "admin") {
       const [rows] = await db.query<RowDataPacket[]>(
-        "SELECT id_admin AS id, nama, username, 'admin' AS role FROM Admin WHERE id_admin = ?",
+        "SELECT id_admin AS id, nama, username, 'admin' AS role FROM admin WHERE id_admin = ?",
         [id]
       );
       return res.json(rows[0]);
     } else if (role === "alumni") {
       const [rows] = await db.query<RowDataPacket[]>(
-        "SELECT id_alumni AS id, nama, username, 'alumni' AS role FROM Alumni WHERE id_alumni = ?",
+        "SELECT id_alumni AS id, nama, username, 'alumni' AS role FROM alumni WHERE id_alumni = ?",
         [id]
       );
       return res.json(rows[0]);

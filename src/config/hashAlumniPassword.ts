@@ -4,14 +4,14 @@
 
 // const run = async () => {
 //   try {
-//     const [rows]: any = await db.query("SELECT id_alumni, password FROM Alumni");
+//     const [rows]: any = await db.query("SELECT id_alumni, password FROM alumni");
 
 //     for (const user of rows) {
 //       if (!user.password.startsWith("$2")) {
 //         const hashedPassword = await bcrypt.hash(user.password, 10);
 
 //         await db.query(
-//           "UPDATE Alumni SET password = ? WHERE id_alumni = ?",
+//           "UPDATE alumni SET password = ? WHERE id_alumni = ?",
 //           [hashedPassword, user.id_alumni]
 //         );
 

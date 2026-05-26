@@ -134,6 +134,6 @@ CREATE TABLE IF NOT EXISTS log_sistem (
 );
 
 -- Insert default admin
-INSERT INTO Admin (id_admin, nama, username, password) VALUES 
+INSERT INTO admin (id_admin, nama, username, password) VALUES 
 ('ADM001', 'Chahya Adrian', 'admin', '$2a$10$XQVHmGl8pVN.hKhMJdQCYeZC8h7nZqvJ0Rz0dJKJq8yqCp6KVJuKW');
 -- Password: admin123

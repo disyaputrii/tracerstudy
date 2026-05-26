@@ -328,7 +328,7 @@ export const updateFotoProfil = async (req: AuthRequest, res: Response) => {
     if (!uploadedFile) return res.status(400).json({ message: "File tidak ada" });
 
     const [rows] = await db.query<RowDataPacket[]>(
-      "SELECT foto_profil FROM Alumni WHERE id_alumni = ?", [id]
+      "SELECT foto_profil FROM alumni WHERE id_alumni = ?", [id]
     );
     if (rows.length > 0 && rows[0].foto_profil) {
       const fotoProfil = String(rows[0].foto_profil);
@@ -342,7 +342,7 @@ export const updateFotoProfil = async (req: AuthRequest, res: Response) => {
     const foto_profil = `/uploads/foto_profil/${uploadedFile.filename}`;
     const foto_url = `${req.protocol}://${req.get('host')}${foto_profil}`;
     await db.query(
-      "UPDATE Alumni SET foto_profil = ? WHERE id_alumni = ?",
+      "UPDATE alumni SET foto_profil = ? WHERE id_alumni = ?",
       [foto_profil, id]
     );
 
@@ -357,7 +357,7 @@ export const updateFotoProfil = async (req: AuthRequest, res: Response) => {
 export const getAllAlumni = async (req: AuthRequest, res: Response) => {
   try {
     const [rows] = await db.query<RowDataPacket[]>(
-      `SELECT ${ALUMNI_SELECT_FIELDS} FROM Alumni`
+      `SELECT ${ALUMNI_SELECT_FIELDS} FROM alumni`
     );
 
     const idAlumniList = rows.map((row) => String(row.id_alumni));
@@ -388,7 +388,7 @@ export const getAlumniById = async (req: AuthRequest, res: Response) => {
   try {
     const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
     const [rows] = await db.query<RowDataPacket[]>(
-      `SELECT ${ALUMNI_SELECT_FIELDS} FROM Alumni WHERE id_alumni = ?`,
+      `SELECT ${ALUMNI_SELECT_FIELDS} FROM alumni WHERE id_alumni = ?`,
       [id]
     );
 
@@ -445,7 +445,7 @@ export const createAlumni = async (req: AuthRequest, res: Response) => {
 
     // cek duplikat username
     const [existingUsername] = await db.query<RowDataPacket[]>(
-      'SELECT id_alumni FROM Alumni WHERE username = ?',
+      'SELECT id_alumni FROM alumni WHERE username = ?',
       [finalUsername]
     );
     if (existingUsername.length > 0) {
@@ -454,7 +454,7 @@ export const createAlumni = async (req: AuthRequest, res: Response) => {
 
     // cek duplikat NISN
     const [existingNisn] = await db.query<RowDataPacket[]>(
-      'SELECT id_alumni FROM Alumni WHERE nisn = ?',
+      'SELECT id_alumni FROM alumni WHERE nisn = ?',
       [nisn]
     );
     if (existingNisn.length > 0) {
@@ -466,7 +466,7 @@ export const createAlumni = async (req: AuthRequest, res: Response) => {
 
     // ── hapus "status" dari INSERT ──────────────────────────────────────────
     await db.query(
-      `INSERT INTO Alumni 
+      `INSERT INTO alumni 
         (id_alumni, nama, nisn, nis, tempat_lahir, tgl_lahir, jeniskelamin,
          alamat, agama, no_telp, tahun_lulus, angkatan, kelas, email,
          username, password, jenjang_terakhir, kampus_terakhir, jurusan_terakhir,
@@ -559,7 +559,7 @@ export const updateAlumni = async (req: AuthRequest, res: Response) => {
 
     values.push(id);
     const [result] = await db.query<ResultSetHeader>(
-      `UPDATE Alumni SET ${assignments.join(', ')} WHERE id_alumni = ?`,
+      `UPDATE alumni SET ${assignments.join(', ')} WHERE id_alumni = ?`,
       values
     );
 
@@ -571,7 +571,7 @@ export const updateAlumni = async (req: AuthRequest, res: Response) => {
       await createLog(actorId, req.user?.username || '', role, 'Mengubah data alumni', 'ubah');
     } else {
       const [alumniRows] = await db.query<RowDataPacket[]>(
-        'SELECT nama FROM Alumni WHERE id_alumni = ?',
+        'SELECT nama FROM alumni WHERE id_alumni = ?',
         [id]
       );
       const nama = alumniRows[0]?.nama || '';
@@ -579,7 +579,7 @@ export const updateAlumni = async (req: AuthRequest, res: Response) => {
     }
 
     const [updatedRows] = await db.query<RowDataPacket[]>(
-      `SELECT ${ALUMNI_SELECT_FIELDS} FROM Alumni WHERE id_alumni = ? LIMIT 1`,
+      `SELECT ${ALUMNI_SELECT_FIELDS} FROM alumni WHERE id_alumni = ? LIMIT 1`,
       [id]
     );
     res.json({
@@ -603,7 +603,7 @@ export const addRiwayatKuliah = async (req: AuthRequest, res: Response) => {
     }
 
     const [alumniRows] = await db.query<RowDataPacket[]>(
-      'SELECT id_alumni, nama FROM Alumni WHERE id_alumni = ? LIMIT 1',
+      'SELECT id_alumni, nama FROM alumni WHERE id_alumni = ? LIMIT 1',
       [id]
     );
 
@@ -639,7 +639,7 @@ export const addRiwayatKuliah = async (req: AuthRequest, res: Response) => {
     await createLog(actorId, req.user?.username || alumniRows[0].nama || '', actorRole, 'Menambah riwayat kuliah alumni', 'tambah');
 
     const [updatedRows] = await db.query<RowDataPacket[]>(
-      `SELECT ${ALUMNI_SELECT_FIELDS} FROM Alumni WHERE id_alumni = ? LIMIT 1`,
+      `SELECT ${ALUMNI_SELECT_FIELDS} FROM alumni WHERE id_alumni = ? LIMIT 1`,
       [id]
     );
     return res.status(201).json({
@@ -668,7 +668,7 @@ export const resetPassword = async (req: AuthRequest, res: Response) => {
     const hashed = await bcrypt.hash(password, 10);
 
     const [result] = await db.query<ResultSetHeader>(
-      'UPDATE Alumni SET password = ? WHERE id_alumni = ?',
+      'UPDATE alumni SET password = ? WHERE id_alumni = ?',
       [hashed, id]
     );
 
@@ -701,7 +701,7 @@ export const updatePassword = async (req: AuthRequest, res: Response) => {
     }
 
     const [rows] = await db.query<RowDataPacket[]>(
-      'SELECT password FROM Alumni WHERE id_alumni = ?', [id]
+      'SELECT password FROM alumni WHERE id_alumni = ?', [id]
     );
 
     if (rows.length === 0) return res.status(404).json({ message: 'Alumni tidak ditemukan' });
@@ -720,12 +720,12 @@ export const updatePassword = async (req: AuthRequest, res: Response) => {
     const hashedNewPassword = await bcrypt.hash(newPassword, 10);
 
     await db.query(
-      'UPDATE Alumni SET password = ? WHERE id_alumni = ?',
+      'UPDATE alumni SET password = ? WHERE id_alumni = ?',
       [hashedNewPassword, id]
     );
 
     const [alumniRows] = await db.query<RowDataPacket[]>(
-      'SELECT nama FROM Alumni WHERE id_alumni = ?',
+      'SELECT nama FROM alumni WHERE id_alumni = ?',
       [id]
     );
     const nama = alumniRows[0]?.nama || '';
@@ -749,7 +749,7 @@ export const deleteAlumni = async (req: AuthRequest, res: Response) => {
     }
 
     const [result] = await db.query<ResultSetHeader>(
-      'DELETE FROM Alumni WHERE id_alumni = ?',
+      'DELETE FROM alumni WHERE id_alumni = ?',
       [id]
     );
 

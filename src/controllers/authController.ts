@@ -66,7 +66,7 @@ export const loginAdmin = async (req: Request, res: Response) => {
 
     // ── 2. Kalau tidak ada di superadmin, cek tabel admin biasa ──────────────
     const [adminRows] = await db.query<RowDataPacket[]>(
-      'SELECT * FROM Admin WHERE username = ?',
+      'SELECT * FROM admin WHERE username = ?',
       [username]
     );
 
@@ -122,7 +122,7 @@ export const loginAlumni = async (req: Request, res: Response) => {
     }
 
     const [rows] = await db.query<RowDataPacket[]>(
-      'SELECT * FROM Alumni WHERE username = ?',
+      'SELECT * FROM alumni WHERE username = ?',
       [username]
     );
 
@@ -178,7 +178,7 @@ export const registerAdmin = async (req: Request, res: Response) => {
     }
 
     const [existing] = await db.query<RowDataPacket[]>(
-      'SELECT * FROM Admin WHERE username = ?',
+      'SELECT * FROM admin WHERE username = ?',
       [username]
     );
 
@@ -190,7 +190,7 @@ export const registerAdmin = async (req: Request, res: Response) => {
     const id_admin = `ADM${Date.now()}`;
 
     await db.query(
-      'INSERT INTO Admin (id_admin, nama, username, password) VALUES (?, ?, ?, ?)',
+      'INSERT INTO admin (id_admin, nama, username, password) VALUES (?, ?, ?, ?)',
       [id_admin, nama, username, hashedPassword]
     );
 

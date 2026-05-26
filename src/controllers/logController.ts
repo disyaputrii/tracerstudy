@@ -64,9 +64,9 @@ export const getLogs = async (req: AuthRequest, res: Response) => {
         l.created_at
     FROM log_sistem l
     LEFT JOIN (
-        SELECT id_admin AS id_user, nama FROM Admin
+        SELECT id_admin AS id_user, nama FROM admin
         UNION ALL
-        SELECT id_alumni AS id_user, nama FROM Alumni
+        SELECT id_alumni AS id_user, nama FROM alumni
         UNION ALL
         SELECT id_superadmin AS id_user, nama FROM superadmin
     ) u ON l.id_user = u.id_user
