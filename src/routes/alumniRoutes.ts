@@ -70,7 +70,7 @@ router.put('/:id/foto', authenticateToken, allowSelfOrAdmin, uploadFotoProfil, u
 router.put('/:id/password', authenticateToken, allowSelfOrAdmin, updatePassword);
 router.post('/:id/riwayat-kuliah', authenticateToken, allowSelfOrAdmin, addRiwayatKuliah);
 router.post('/:id/riwayatKuliah', authenticateToken, allowSelfOrAdmin, addRiwayatKuliah);
-router.get('/', authenticateToken, isAdmin, getAllAlumni);
+router.get('/', authenticateToken, getAllAlumni);
 
 
 router.get('/:id', authenticateToken, allowSelfOrAdmin, getAlumniById);
